@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>casual_player | Game Platform Demonstration</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="player-detail-page">
+  <main class="player-detail-stage game-detail-stage">
+    <div class="player-detail-bg game-detail-bg" aria-hidden="true"></div>
+    <section class="game-detail-shell player-detail-shell" aria-label="casual_player details">
+      <a class="detail-close" href="../find-players.html" aria-label="Back to player list">×</a>
+      <header class="game-detail-header">
+        <h1 class="game-detail-title">casual_player</h1>
+        <p class="detail-header-copy">Player detail page with profile attributes, activity footprint, and connected social network.</p>
+      </header>
+      <div class="player-detail-grid">
+        <section class="detail-panel detail-overview-panel player-profile-panel">
+          <h2 class="detail-section-title">Profile</h2>
+          <div class="detail-meta-grid">
+            <div class="detail-meta-card"><span class="detail-meta-label">User ID</span><strong>5</strong></div>
+            <div class="detail-meta-card"><span class="detail-meta-label">Country</span><strong>France</strong></div>
+            <div class="detail-meta-card"><span class="detail-meta-label">Join Date</span><strong>2022-02-14</strong></div>
+            <div class="detail-meta-card"><span class="detail-meta-label">Last Login</span><strong>2024-04-09</strong></div>
+            <div class="detail-meta-card"><span class="detail-meta-label">Visibility</span><strong>public</strong></div>
+            <div class="detail-meta-card"><span class="detail-meta-label">Total Playtime</span><strong>320 hours</strong></div>
+            <div class="detail-meta-card detail-meta-card-wide"><span class="detail-meta-label">Email</span><strong>casual@email.com</strong></div>
+          </div>
+        </section>
+        <section class="detail-panel detail-achievement-panel player-network-panel">
+          <h2 class="detail-section-title">Social Network</h2>
+          <p class="detail-overview network-copy">This view turns friendship tuples into a readable network layer. Every chip below opens another profile.</p>
+          <div class="network-chip-group"><a class="network-chip" href="indie-gamer.html">indie_gamer</a><a class="network-chip" href="rpg-lover.html">rpg_lover</a></div>
+          <h3 class="detail-subheading">Owned Games</h3>
+          <div class="network-chip-group"><a class="network-chip" href="../games/hades.html">Hades</a><a class="network-chip" href="../games/stardew-valley.html">Stardew Valley</a></div>
+          <h3 class="detail-subheading">Wishlist</h3>
+          <div class="network-chip-group"><a class="network-chip" href="../games/fifa-23.html">FIFA 23</a></div>
+          <h3 class="detail-subheading">Achievements</h3>
+          <ul class="detail-list player-achievement-list"><li><span class="detail-list-title">Getting Wood</span><span class="detail-list-desc">Stardew Valley · 2022-03-25</span></li></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
