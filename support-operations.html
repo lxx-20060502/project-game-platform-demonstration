@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Practical Daily Operations | Game Platform Demonstration</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body.operations-page {
+      min-height: 100svh;
+      background: #000;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .operations-stage {
+      position: relative;
+      min-height: 100svh;
+      padding: 108px 28px 28px;
+      overflow: hidden;
+    }
+
+    .operations-background {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.74)),
+        url('assets/support-operations-bg.jpg') center center / cover no-repeat;
+      z-index: 0;
+    }
+
+    .operations-shell {
+      position: relative;
+      z-index: 1;
+      min-height: calc(100svh - 136px);
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(220px, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .ops-panel {
+      min-height: 70svh;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(13, 16, 22, 0.52), rgba(8, 10, 15, 0.46));
+      box-shadow: 0 20px 56px rgba(0,0,0,0.34);
+      backdrop-filter: blur(26px) saturate(130%);
+      -webkit-backdrop-filter: blur(26px) saturate(130%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ops-panel-header {
+      padding: 24px 24px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .ops-label {
+      margin: 0 0 10px;
+      color: rgba(255,255,255,0.52);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .ops-title {
+      margin: 0;
+      font-size: clamp(1.4rem, 1.5vw, 2rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .ops-subtitle {
+      margin: 12px 0 0;
+      color: rgba(255,255,255,0.72);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      max-width: 56ch;
+    }
+
+    .ops-input-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 24px 24px;
+      gap: 16px;
+    }
+
+    .ops-editor {
+      flex: 1;
+      min-height: 360px;
+      width: 100%;
+      resize: none;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(4, 5, 9, 0.54);
+      color: rgba(255,255,255,0.92);
+      padding: 22px 22px;
+      font: 500 0.98rem/1.7 "SFMono-Regular", "Consolas", "Menlo", monospace;
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .ops-editor::placeholder { color: rgba(255,255,255,0.34); }
+
+    .ops-dropzone {
+      border-radius: 22px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.04);
+      padding: 18px 18px;
+      display: grid;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .ops-dropzone.is-over {
+      border-color: rgba(255,255,255,0.42);
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-1px);
+    }
+
+    .ops-dropzone strong {
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
+    .ops-dropzone span {
+      color: rgba(255,255,255,0.66);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .ops-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ops-button {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.94);
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ops-button:hover,
+    .ops-button:focus-visible {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.26);
+    }
+
+    .ops-button.primary {
+      background: linear-gradient(135deg, rgba(250,250,250,0.16), rgba(255,255,255,0.08));
+    }
+
+    .ops-file-name {
+      margin: 0;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      min-height: 1.35em;
+    }
+
+    .ops-output-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 0 0;
+      min-height: 0;
+    }
+
+    .ops-output-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 22px 16px;
+    }
+
+    .ops-output-meta {
+      color: rgba(255,255,255,0.58);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .ops-result-shell {
+      flex: 1;
+      min-height: 0;
+      margin: 0 18px 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(4, 5, 9, 0.52);
+      overflow: auto;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+
+    .sql-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font: 500 0.92rem/1.55 "SFMono-Regular", "Consolas", "Menlo", monospace;
+      color: rgba(255,255,255,0.92);
+      table-layout: auto;
+    }
+
+    .sql-grid thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: rgba(14, 16, 22, 0.96);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 14px 16px;
+      text-align: left;
+      white-space: nowrap;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .sql-grid tbody td {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 13px 16px;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    .sql-grid tbody tr:hover td {
+      background: rgba(255,255,255,0.03);
+    }
+
+    .ops-empty {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .ops-info-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      gap: 14px;
+    }
+
+    .ops-info-block {
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      padding: 14px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .ops-info-kicker {
+      margin: 0;
+      color: rgba(255,255,255,0.48);
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .ops-info-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.78);
+      word-break: break-word;
+    }
+
+    .ops-status-ok { color: rgba(181, 255, 191, 0.92); }
+    .ops-status-warn { color: rgba(255, 211, 141, 0.96); }
+    .ops-status-error { color: rgba(255, 171, 171, 0.96); }
+
+    .ops-supported-list {
+      margin: 0;
+      padding-left: 18px;
+      color: rgba(255,255,255,0.66);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      display: grid;
+      gap: 6px;
+    }
+
+    .ops-hidden-input { display: none; }
+
+    @media (max-width: 1260px) {
+      .operations-shell { grid-template-columns: 1fr; }
+      .ops-panel { min-height: auto; }
+      .ops-info-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .operations-stage { padding: 96px 14px 18px; }
+      .ops-panel-header { padding: 20px 18px 16px; }
+      .ops-input-body { padding: 16px 18px 18px; }
+      .ops-output-toolbar { padding: 0 18px 14px; }
+      .ops-result-shell { margin: 0 14px 14px; }
+      .ops-info-body { grid-template-columns: 1fr; padding: 14px; }
+      .ops-title { font-size: 1.24rem; }
+      .ops-editor { min-height: 300px; }
+    }
+  </style>
+</head>
+<body class="operations-page">
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary">
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="support.html" class="nav-link active">Support</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="operations-stage">
+    <div class="operations-background" aria-hidden="true"></div>
+
+    <section class="operations-shell" aria-label="Practical daily operations SQL console">
+      <article class="ops-panel">
+        <div class="ops-panel-header">
+          <p class="ops-label">Input Console</p>
+          <h1 class="ops-title">For Practical Daily Operations</h1>
+          <p class="ops-subtitle">Paste one of the packaged operational SQL queries, or drag a supported <code>.sql</code> file into the loader below. This page runs entirely offline and returns the prebuilt result grid directly inside the downloaded website package.</p>
+        </div>
+        <div class="ops-input-body">
+          <textarea id="sqlInput" class="ops-editor" spellcheck="false" placeholder="Paste one of the ten supported daily operational SQL queries here...&#10;&#10;Or drag a .sql file into the panel below, then click Query."></textarea>
+          <label id="dropZone" class="ops-dropzone" for="sqlFileInput">
+            <strong>Drop a packaged SQL file here, or click to load one.</strong>
+            <span>Accepted input: the ten daily operational queries included in the downloaded <code>queries/daily-operations</code> folder.</span>
+            <span id="fileStatus">No file loaded yet.</span>
+          </label>
+          <input id="sqlFileInput" class="ops-hidden-input" type="file" accept=".sql,text/sql" />
+          <div class="ops-actions">
+            <button id="runButton" class="ops-button primary" type="button">Query</button>
+            <button id="clearButton" class="ops-button" type="button">Clear</button>
+          </div>
+          <p id="currentFileName" class="ops-file-name"></p>
+        </div>
+      </article>
+
+      <article class="ops-panel">
+        <div class="ops-panel-header">
+          <p class="ops-label">Output Grid</p>
+          <h2 class="ops-title">Result Grid</h2>
+          <p class="ops-subtitle">Results are rendered in a raw table format to echo the feel of a SQL workbench output panel.</p>
+        </div>
+        <div class="ops-output-body">
+          <div class="ops-output-toolbar">
+            <div id="queryLabel" class="ops-output-meta">Awaiting a supported operational query.</div>
+            <div id="rowCount" class="ops-output-meta">0 rows</div>
+          </div>
+          <div id="resultShell" class="ops-result-shell">
+            <div class="ops-empty">No query has been executed yet.</div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="ops-panel" aria-label="Execution information">
+        <div class="ops-panel-header">
+          <p class="ops-label">Info</p>
+          <h2 class="ops-title">Execution Notes</h2>
+        </div>
+        <div class="ops-info-body">
+          <section class="ops-info-block">
+            <p class="ops-info-kicker">Status</p>
+            <p id="statusText" class="ops-info-text">Ready. Paste a supported query or drop a packaged <code>.sql</code> file.</p>
+          </section>
+          <section class="ops-info-block">
+            <p class="ops-info-kicker">Mode</p>
+            <p class="ops-info-text">Offline local emulation. No backend database server is required for this page to return the packaged daily-operation results.</p>
+          </section>
+          <section class="ops-info-block">
+            <p class="ops-info-kicker">Support</p>
+            <p class="ops-info-text">The current page recognizes the ten provided daily operational queries by normalized SQL structure.</p>
+          </section>
+          <section class="ops-info-block">
+            <p class="ops-info-kicker">Packaged Queries</p>
+            <ol id="supportedList" class="ops-supported-list"></ol>
+          </section>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="support-queries.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const supportedQueries = Array.isArray(window.SUPPORTED_OPERATION_QUERIES) ? window.SUPPORTED_OPERATION_QUERIES : [];
+      const input = document.getElementById('sqlInput');
+      const resultShell = document.getElementById('resultShell');
+      const rowCount = document.getElementById('rowCount');
+      const statusText = document.getElementById('statusText');
+      const queryLabel = document.getElementById('queryLabel');
+      const supportedList = document.getElementById('supportedList');
+      const runButton = document.getElementById('runButton');
+      const clearButton = document.getElementById('clearButton');
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('sqlFileInput');
+      const fileStatus = document.getElementById('fileStatus');
+      const currentFileName = document.getElementById('currentFileName');
+
+      const normalizeSql = (value) => {
+        return String(value || '')
+          .replace(/\r/g, '\n')
+          .replace(/--.*?$/gm, '')
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/\bUSE\s+game_platform_db\s*;?/gi, ' ')
+          .replace(/`/g, '')
+          .replace(/\bTRUE\b/gi, 'true')
+          .replace(/\bFALSE\b/gi, 'false')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .replace(/;+$/g, '')
+          .trim()
+          .toLowerCase();
+      };
+
+      const supportedMap = new Map();
+      supportedQueries.forEach((record) => {
+        supportedMap.set(record.normalized, record);
+        const item = document.createElement('li');
+        item.textContent = record.filename;
+        supportedList.appendChild(item);
+      });
+
+      const setStatus = (message, variant) => {
+        statusText.className = 'ops-info-text';
+        if (variant === 'ok') statusText.classList.add('ops-status-ok');
+        if (variant === 'warn') statusText.classList.add('ops-status-warn');
+        if (variant === 'error') statusText.classList.add('ops-status-error');
+        statusText.innerHTML = message;
+      };
+
+      const escapeHtml = (value) => String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+      const renderEmpty = (message) => {
+        resultShell.innerHTML = '<div class="ops-empty">' + message + '</div>';
+        rowCount.textContent = '0 rows';
+        queryLabel.textContent = 'Awaiting a supported operational query.';
+      };
+
+      const renderTable = (record) => {
+        const thead = '<thead><tr>' + record.columns.map((column) => '<th>' + escapeHtml(column) + '</th>').join('') + '</tr></thead>';
+        const tbodyRows = record.rows.map((row) => '<tr>' + row.map((cell) => '<td>' + escapeHtml(cell == null ? 'NULL' : cell) + '</td>').join('') + '</tr>').join('');
+        const tbody = '<tbody>' + tbodyRows + '</tbody>';
+        resultShell.innerHTML = '<table class="sql-grid">' + thead + tbody + '</table>';
+        rowCount.textContent = record.rowCount + (record.rowCount === 1 ? ' row' : ' rows');
+        queryLabel.textContent = record.filename;
+      };
+
+      const runQuery = () => {
+        const raw = input.value;
+        const normalized = normalizeSql(raw);
+
+        if (!normalized) {
+          renderEmpty('Paste a supported daily operational SQL statement first.');
+          setStatus('No SQL detected. Paste a supported query or load one of the packaged files.', 'warn');
+          return;
+        }
+
+        const matched = supportedMap.get(normalized);
+
+        if (!matched) {
+          renderEmpty('The current input did not match any of the ten packaged daily operational queries.');
+          setStatus('Unsupported or invalid SQL for this demo page. Use one of the ten packaged operational queries exactly, or drag a packaged <code>.sql</code> file into the loader.', 'error');
+          rowCount.textContent = '0 rows';
+          queryLabel.textContent = 'No supported query matched';
+          return;
+        }
+
+        renderTable(matched);
+        setStatus('Query recognized successfully. Result grid rendered from the packaged offline dataset.', 'ok');
+      };
+
+      const loadFile = (file) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          input.value = String(reader.result || '');
+          currentFileName.textContent = 'Loaded file: ' + file.name;
+          fileStatus.textContent = 'Loaded ' + file.name + '. Click Query to run it.';
+          setStatus('SQL file loaded into the input console.', 'warn');
+        };
+        reader.onerror = () => {
+          setStatus('The file could not be read. Please try another <code>.sql</code> file.', 'error');
+        };
+        reader.readAsText(file);
+      };
+
+      ['dragenter', 'dragover'].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          dropZone.classList.add('is-over');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          dropZone.classList.remove('is-over');
+        });
+      });
+
+      dropZone.addEventListener('drop', (event) => {
+        const file = event.dataTransfer && event.dataTransfer.files ? event.dataTransfer.files[0] : null;
+        loadFile(file);
+      });
+
+      dropZone.addEventListener('click', () => {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0] ? event.target.files[0] : null;
+        loadFile(file);
+      });
+
+      runButton.addEventListener('click', runQuery);
+
+      clearButton.addEventListener('click', () => {
+        input.value = '';
+        fileInput.value = '';
+        currentFileName.textContent = '';
+        fileStatus.textContent = 'No file loaded yet.';
+        renderEmpty('No query has been executed yet.');
+        setStatus('Console cleared. Paste a supported query or drop a packaged <code>.sql</code> file.', 'warn');
+        input.focus();
+      });
+
+      setStatus('Ready. Paste a supported query or drop a packaged <code>.sql</code> file.', 'warn');
+    })();
+  </script>
+</body>
+</html>
